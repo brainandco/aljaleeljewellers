@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --gold: #b8860b;
+  --gold-light: #d4a84b;
+  --gold-muted: #9a7b2a;
+  --gold-glow: rgba(184, 134, 11, 0.25);
+  --surface: #f8f8f8;
+  --surface-hover: #f0f0f0;
+  --border: rgba(184, 134, 11, 0.22);
+  --border-neutral: #e5e5e5;
+  --overlay: #1a1a1a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-muted: var(--gold-muted);
+  --color-surface: var(--surface);
+  --font-heading: var(--font-space-grotesk);
+  --font-body: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-heading {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Elegant transitions */
+.transition-elegant {
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Shimmer animation for gold accents */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gold-muted) 0%,
+    var(--gold-light) 50%,
+    var(--gold-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Subtle glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; box-shadow: 0 0 20px var(--gold-glow); }
+  50% { opacity: 1; box-shadow: 0 0 40px var(--gold-glow); }
+}
+
+.animate-glow {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+/* Float for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Gradient border animation */
+@keyframes gradient-rotate {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+.product-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+}
+
+/* Zanvari-style: product on white with subtle reflection */
+.product-card-white {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.product-card-white:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+.product-image-float {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.product-image-hover {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.product-card-hover:hover .product-image-hover {
+  transform: scale(1.06);
+}
+
+/* Selection color */
+::selection {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* 3D ring rotation - live rotation */
+@keyframes ring-rotate-y {
+  from { transform: rotateY(0deg) rotateX(12deg); }
+  to { transform: rotateY(360deg) rotateX(12deg); }
+}
+
+@keyframes ring-rotate-y-slow {
+  from { transform: rotateY(0deg) rotateX(8deg); }
+  to { transform: rotateY(360deg) rotateX(8deg); }
+}
+
+.ring-3d-container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.ring-3d {
+  transform-style: preserve-3d;
+  animation: ring-rotate-y 8s linear infinite;
+}
+
+.ring-3d-slow {
+  transform-style: preserve-3d;
+  animation: ring-rotate-y-slow 12s linear infinite;
+}
+
+/* Stone gem subtle shine */
+@keyframes stone-shine {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.95; filter: brightness(1.15); }
+}
+.stone-gem {
+  animation: stone-shine 3s ease-in-out infinite;
+}
+
+/* Scroll-triggered fade up */
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section spacing - proper gap between sections */
+.section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
